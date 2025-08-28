@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "title": "llms.txt generation for App Platform Apps",
+    "description": "The Pitch\\nImagine a feature in App Platform that could generate the llms.txt file from your site? We don't have a concept for this at all. \\nConsider this: App Addons\\n We could have a set of 1st party (and partner) tools that can operate",
+    "author": "Webinar Maker Pro",
+    "domain": "technical",
+    "duration": 4,
+    "created": "2025-08-28T14:25:16.797Z",
+    "version": "1.0.0",
+    "language": "en-US",
+    "theme": {
+      "primaryColor": "#2563eb",
+      "secondaryColor": "#1e40af",
+      "fontFamily": "JetBrains Mono, Consolas, monospace",
+      "codeTheme": "github-dark"
+    }
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "content": {
+        "type": "title",
+        "title": "From robots.txt to llms.txt: Why App Platform Should Lead",
+        "subtitle": "An AI-Generated Presentation",
+        "presenter": "Webinar Maker Pro",
+        "date": "2025-08-28"
+      },
+      "speakerNotes": "- 0:00–0:05: Pause for title slide, establish theme: from robots.txt to llms.txt\n- 0:05–0:25: Explain why llms.txt matters now; emphasize AI-specific controls beyond crawling\n- 0:25–0:40: Pitch: App Platform auto-generates llms.txt, syncs robots.txt, adds headers and AI sitemaps\n- 0:40–0:50: Show the YAML snippet; highlight default deny-train, allow-inference with attribution\n- 0:50–0:58: Show the Mermaid workflow; point out addons: Crawler Monitor, WAF Rules, Licensing Broker\n- 0:58–1:00: Transition: “Next, we’ll dive into how the generator works at deploy time”\n- Technical: Open slide with bullets, then reveal code block, then diagram\n- Reminder: Keep pacing tight; no deep dive yet; save questions for later",
+      "narration": "Welcome... The web moved from simple crawl rules in robots dot txt to AI usage rules in llms dot txt... That file lets us express training, inference, caching, and attribution preferences at the root of a site... App Platform should lead here... Imagine deploying and automatically getting a precise llms dot txt, synchronized robots dot txt, the right headers, and an AI sitemap—no manual patchwork... On screen, you see a minimal example: we allow crawling, deny training by default, permit inference with attribution, and set explicit overrides for GPTBot and ClaudeBot... Now notice the workflow: from your repo into App Platform build, our LLMs dot txt generator produces llms dot txt, robots dot txt, headers, and the AI sitemap, which we serve at the edge to AI agents... Around that, addons complete the story: a Crawler Monitor for visibility, Edge and WAF Rules for enforcement, and a Licensing Broker for commercial access... The result is policy as code, environment-aware presets, and clear, enforceable AI usage terms with room to monetize... Next, we’ll show how the generator fits into your deploy pipeline.",
+      "duration": 1,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s1.tsx",
+      "audioPath": "/audio/slide-s1.mp3"
+    },
+    {
+      "id": "s2",
+      "content": {
+        "type": "markdown",
+        "title": "What llms.txt Is and How It Complements Robots, Headers, and Sitemaps",
+        "markdown": "- **llms.txt in a nutshell:** Root-level policy file for AI use at `/llms.txt`; declares train vs. inference, commercial use, caching, attribution; complements—not replaces—`robots.txt`\n- **How they work together:** `robots.txt` controls crawl/index; `llms.txt` scopes AI behaviors; HTTP headers/meta enforce per-response hints; AI sitemaps advertise allowlists with licenses\n- **Granular control:** Per-agent and per-path rules (e.g., `GPTBot`, `Google-Extended`, `CCBot`, `ClaudeBot`); default deny training, allow limited inference with attribution\n- **Platform fit:** Auto-generate and sync `llms.txt`, `robots.txt`, headers, and AI sitemap at deploy; versioned, environment-aware, with policy-as-code\n```yaml\n# llms.txt (minimal)\nversion: 0.1\nscope: site\npolicies:\n  default:\n    crawl: allow\n    train: disallow\n    inference: allow\n    attribution: required\n    license: https://example.com/licenses/content-terms\n  user_agents:\n    - agent: GPTBot\n      train: disallow\n      inference: allow\npaths:\n  - path: /docs/\n    inference: allow\n```\n```txt\n# robots.txt (sync highlights)\nUser-agent: Google-Extended\nDisallow: /\nUser-agent: GPTBot\nAllow: /docs/\n```\n```http\n# HTTP headers/meta\nX-Robots-Tag: noai, noimageai\nLink: <https://example.com/llms.txt>; rel=\"ai-policy\"\n```\n```xml\n<!-- ai-sitemap.xml (excerpt) -->\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://example.com/docs/</loc>\n    <license>https://example.com/licenses/content-terms</license>\n  </url>\n</urlset>\n```\n```mermaid\nflowchart LR\nAgent[\"AI agent request\"] --> CDN[\"Edge/CDN\"] --> Policies[\"Policy stack\"]\nPolicies --> Robots[\"robots.txt: crawl allow/deny\"]\nPolicies --> LLMS[\"llms.txt: train/inference/licensing\"]\nPolicies --> Headers[\"HTTP headers/meta: X-Robots-Tag, noai\"]\nPolicies --> Sitemap[\"AI sitemap: URLs + licenses\"]\nGen[\"App Platform Generator\"] --> Robots\nGen --> LLMS\nGen --> Headers\nGen --> Sitemap\n```"
+      },
+      "speakerNotes": "- Spend ~10s defining llms.txt and stressing it's complementary to robots.txt, not a replacement\n- Spend ~15s walking the complement story: robots for crawl, llms.txt for AI behaviors, headers for per-response enforcement hints, sitemap as an allowlist with licenses\n- Spend ~10s to highlight the code snippets: point to default deny training, per-agent override for GPTBot, matching robots rules, and the Link header\n- Spend ~7s on the diagram: call out the App Platform Generator feeding all artifacts at deploy\n- Stage directions: Open the slide, briefly zoom into the llms.txt snippet; then the mermaid diagram; keep pace tight\n- Interaction: Quick check—ask if anyone is already using Google-Extended or GPTBot rules; no pause for answers, just a show of hands\n- Technical reminder: If demo follows, have a sample repo with policy.yml ready in editor",
+      "narration": "llms dot txt is a root level policy file that tells AI agents how they may use your content—separating training from inference, commercial use, caching, and attribution... It complements robots dot txt... Robots governs crawl and indexing, while llms dot txt expresses AI specific behaviors... We reinforce those signals with HTTP headers like X Robots Tag noai, and we advertise allowlisted content and licenses via an AI focused sitemap... In the example, we deny training by default, allow inference with attribution, and override per agent for GPTBot... The matching robots rules and Link header keep everything in sync... As the diagram shows, an App Platform generator can produce llms dot txt, robots dot txt, headers, and an AI sitemap at deploy, giving you consistent, versioned control across environments.",
+      "duration": 0.7,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s2.tsx",
+      "audioPath": "/audio/slide-s2.mp3"
+    },
+    {
+      "id": "s3",
+      "content": {
+        "type": "markdown",
+        "title": "Proposed App Platform Feature: Generator + Addons for Compliance and Monetization",
+        "markdown": "- **1st‑party Generator**: Auto‑creates `llms.txt` at build/deploy, syncs `robots.txt`, emits headers/meta, and is environment‑aware\n- **Addons for compliance + monetization**: AI Crawler Monitor, Edge/WAF Rules Pack, Provenance Injector (C2PA), Licensing Broker, Compliance Scanner\n- **Policy‑as‑code workflow**: Commit `policy.yml`; generator produces `llms.txt`, synchronized `robots.txt`, and an AI sitemap with license annotations\n- **Business outcomes**: Faster compliance, auditable policies, and partner‑ready licensing endpoints\n\n```yaml\n# policy.yml (repo)\ndefault:\n  train: disallow\n  inference: allow\n  attribution: required\ncontact: mailto:ai-licensing@example.com\nuser_agents:\n  - agent: GPTBot\n    train: disallow\n    inference: allow\n  - agent: ClaudeBot\n    train: disallow\n    inference: allow\n```\n\n```yaml\n# Generated llms.txt (deploy)\nversion: 0.1\nscope: site\npolicies:\n  default:\n    train: disallow\n    inference: allow\n    attribution: required\n    contact: mailto:ai-licensing@example.com\n  user_agents:\n    - agent: GPTBot\n      inference: allow\n    - agent: ClaudeBot\n      inference: allow\nsitemaps:\n  - https://example.com/ai-sitemap.xml\n```\n\n```mermaid\nflowchart LR\nDev[\"Developer\"] --> P[\"policy.yml (policy-as-code)\"]\nP --> G[\"LLMs.txt Generator (build/deploy)\"]\nG --> L[\"llms.txt\"]\nG --> R[\"robots.txt (AI agents mirrored)\"]\nG --> H[\"Headers 'X-Robots-Tag' + 'rel=ai-policy'\"]\nG --> S[\"AI Sitemap\"]\nL --> A[\"Addons\"]\nR --> A\nH --> A\nS --> A\nA --> M[\"AI Crawler Monitor\"]\nA --> W[\"Edge/WAF Rules\"]\nA --> C[\"Provenance Injector (C2PA)\"]\nA --> B[\"Licensing Broker\"]\n```"
+      },
+      "speakerNotes": "- 0:00–0:10 Open with the promise: generator auto-creates llms.txt, syncs robots.txt, and emits headers/sitemap; emphasize environment awareness\n- 0:10–0:20 Point to the diagram; trace Dev → policy.yml → Generator → outputs → Addons; briefly name Monitor, WAF, C2PA, Licensing\n- 0:20–0:30 Show the code; call out default disallow for training, allow inference for GPTBot/ClaudeBot, and attribution/contact\n- 0:30–0:36 Close on business value: faster compliance and monetization via Licensing Broker; check for a nod and move on\n- Technical reminders: Keep the cursor near the policy.yml snippet; highlight AI sitemap line; no deep dive here",
+      "narration": "Imagine App Platform generating your llms.txt automatically... Our 1st‑party generator compiles a simple policy.yml, syncs robots.txt, and emits headers plus an AI sitemap so rules stay consistent... Addons deliver compliance and monetization: an AI Crawler Monitor, Edge and WAF rules, a Provenance Injector with C2PA, and a Licensing Broker for paid, token‑gated feeds... In the example, training is disallowed by default while inference is allowed, with GPTBot and ClaudeBot permitted and attribution required... The flow moves from policy‑as‑code to generated artifacts, then enforcement and licensing... This reduces risk, speeds deploys, and opens partner revenue.",
+      "duration": 0.6,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s3.tsx",
+      "audioPath": "/audio/slide-s3.mp3"
+    },
+    {
+      "id": "s4",
+      "content": {
+        "type": "markdown",
+        "title": "60-Second Demo: policy.yml to llms.txt, Synced Robots, and AI Sitemap at Deploy",
+        "markdown": "- Quick sim: commit policy.yml, push; Addon compiles to llms.txt, syncs AI user-agents in robots.txt, and builds ai-sitemap.xml\n- Default posture: training disallowed, inference allowed with attribution; per-agent overrides (GPTBot, Google-Extended)\n- Environment-aware: preview diffs in CI before publish; versioned policies\n- Verify live: /llms.txt, /robots.txt, /ai-sitemap.xml\n```mermaid\nflowchart LR\nA[\"policy.yml (repo)\"] --> B[\"Generator (at deploy)\"]\nB --> C[\"llms.txt (site root)\"]\nB --> D[\"robots.txt (AI agents synced)\"]\nB --> E[\"ai-sitemap.xml (licensed URLs)\"]\n```\n```yaml\n# policy.yml\nversion: 0.1\nscope: site\ndefault:\n  crawl: allow\n  train: disallow\n  inference: allow\n  attribution: required\n  license: https://example.com/licenses/content-terms\n  contact: mailto:ai-licensing@example.com\nagents:\n  - agent: GPTBot\n    train: disallow\n    inference: allow\n  - agent: Google-Extended\n    train: disallow\npaths:\n  - path: /docs/\n    inference: allow\n  - path: /private/\n    crawl: disallow\nsitemaps:\n  - https://example.com/sitemap.xml\n```\n```txt\n# generated: llms.txt (snippet)\nversion: 0.1\npolicies:\n  default:\n    train: disallow\n    inference: allow\n    attribution: required\n    license: https://example.com/licenses/content-terms\n    contact: mailto:ai-licensing@example.com\n  user_agents:\n    - agent: GPTBot\n      train: disallow\n      inference: allow\n    - agent: Google-Extended\n      train: disallow\npaths:\n  - path: /private/\n    crawl: disallow\n```\n```txt\n# synced robots.txt (snippet)\nUser-agent: GPTBot\nAllow: /docs/\nDisallow: /private/\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nDisallow: /private/\n```\n```xml\n<!-- ai-sitemap.xml (snippet) -->\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:ai=\"https://example.com/ns/ai-policy\">\n  <url>\n    <loc>https://example.com/docs/</loc>\n    <ai:policy inference=\"allow\" train=\"disallow\" license=\"https://example.com/licenses/content-terms\"/>\n  </url>\n</urlset>\n```"
+      },
+      "speakerNotes": "Total 60–70 seconds. Move briskly.\n0–5s: Set context. Say this is a simulated demo of a proposed App Platform Addon.\n5–15s: Show editor with policy.yml. Highlight default train: disallow, inference: allow, GPTBot override, Google-Extended disallow. Point to contact/license.\n15–25s: Switch to terminal/CI logs. Narrate that the generator runs at deploy and emits llms.txt, synced robots.txt, and ai-sitemap.xml. Mention environment-aware diffs.\n25–45s: Open browser. Tab 1: /llms.txt; point out defaults and per-agent section. Tab 2: /robots.txt; show GPTBot, Google-Extended, CCBot entries and /private/ block. Tab 3: /ai-sitemap.xml; show docs URL with train=\"disallow\".\n45–55s: Return to slide; reinforce “policy as code at deploy”.\n55–60s: Tease next section on enforcement addon/monitoring.\nTechnical reminders: Keep windows preloaded; zoom text to be readable; avoid switching delays; keep narration tight.",
+      "narration": "Here’s a sixty‑second look at the concept... I start with a simple policy.yml in the repo: training off by default, inference allowed with attribution, and a GPTBot override... When I push, the addon runs at deploy, compiles policy.yml to llms.txt, syncs robots.txt entries for GPTBot, Google‑Extended, and CCBot, and generates an AI sitemap... Let’s verify: at slash llms dot txt you can see default and per‑agent rules plus the licensing contact... Over at robots dot txt, private paths are blocked and AI agents are scoped... Finally, ai‑sitemap dot xml lists docs with train equals disallow... That’s policy as code, shipped at deploy.",
+      "duration": 0.7,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s4.tsx",
+      "audioPath": "/audio/slide-s4.mp3"
+    },
+    {
+      "id": "s5",
+      "content": {
+        "type": "markdown",
+        "title": "Actionable Next Steps: Roadmap, Validation, and Partner Integrations",
+        "markdown": "- **Roadmap**: *MVP* generator (llms.txt + robots.txt sync, AI sitemap), *Beta* validation & env-aware policies, *GA* Edge/WAF rules, telemetry, and APIs\n- **Validation**: CI linter, per-PR diffs, known AI agent registry updates, staging vs prod policy checks\n- **Partner integrations**: Licensing Broker, Compliance Scanner, CMS Connectors for per-page policies and attribution\n- **Call to action**: Join the beta, contribute to the agent registry, propose partner addons\n```yaml\n# policy.yml (policy-as-code)\nllms:\n  version: 0.1\n  default:\n    train: false\n    inference: true\n    commercial_use: false\n    attribution: required\n  user_agents:\n    - agent: GPTBot\n      train: false\n      inference: true\n    - agent: CCBot\n      crawl: false\n      train: false\n  paths:\n    - path: /docs/**\n      inference: true\n      train: false\n```\n```bash\n# CI steps\napp-platform llms generate --from policy.yml\napp-platform llms validate --strict --env=staging\napp-platform llms diff --from staging --to prod\n```\n```mermaid\nflowchart LR\nDev[\"Dev sets policy.yml\"] --> Gen[\"LLMs.txt Generator (build/deploy)\"]\nGen --> Artifacts[\"llms.txt + robots.txt + AI sitemap + headers\"]\nArtifacts --> Val[\"Validation & CI Linter\"]\nVal --> Edge[\"Edge/WAF Rules\"]\nEdge --> Mon[\"AI Crawler Monitor\"]\nMon --> Partners[\"Partner Addons (Licensing, Compliance, CMS)\"]\n```"
+      },
+      "speakerNotes": "- Spend ~10s framing: This is the concrete path from idea to shipped capability\n- Spend ~25s on Roadmap: MVP, Beta, GA; clarify what ships in each phase\n- Spend ~15s on Validation: emphasize CI linter, diffs, env-aware checks; mention agent registry auto-updates\n- Spend ~10s on Partner integrations: Licensing Broker, Compliance Scanner, CMS Connectors\n- Spend ~5s on CTA: invite beta signups and partner interest\n- Stage directions: Point to the flowchart while outlining lifecycle; briefly highlight the policy.yml snippet and CI commands\n- If time permits: Ask for 1-2 quick questions; otherwise direct to follow-up channel\n- Technical reminder: Keep examples generic; avoid naming uncommitted timelines; reiterate this is additive to robots.txt",
+      "narration": "Let’s close with clear next steps... Our roadmap starts with an MVP that auto-generates llms.txt, syncs key directives to robots.txt, and emits an AI-specific sitemap... In beta, we add a validation pipeline and environment-aware policies, and at general availability we bundle Edge and WAF rules, telemetry, and APIs for automation.\nOn validation, treat policy as code... The policy.yml snippet on the slide compiles into consistent files and headers... In CI, the linter catches drift, diffs show what changes per pull request, and the agent registry stays current as vendors evolve... You can even compare staging to production before you ship.\nFinally, partners... We’re lining up a Licensing Broker to manage offers and token-gated feeds, a Compliance Scanner for legal and security sign-off, and CMS Connectors so editors can set per-page policies.\nIf this solves pain you have today, join the beta, contribute to the agent registry, or propose a partner addon... We’re ready to build this with you.",
+      "duration": 1,
+      "transition": "fade",
+      "voice": {
+        "emotion": "friendly",
+        "pace": "slow"
+      },
+      "componentPath": "./components/slides/Slide_s5.tsx",
+      "audioPath": "/audio/slide-s5.mp3"
+    }
+  ],
+  "transitions": {
+    "default": "fade",
+    "duration": 500
+  }
+}
